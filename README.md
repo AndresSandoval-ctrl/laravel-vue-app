@@ -71,6 +71,16 @@ El proyecto utiliza las siguientes bibliotecas y herramientas principales:
 
    Esto construirá las imágenes y iniciará los contenedores.
 
+> Nota: este proyecto monta tu código local en el contenedor. Si ves un error como `Failed opening required '/var/www/vendor/autoload.php'`, significa que el contenedor no encuentra las dependencias PHP porque el volumen sobrescribe la carpeta `vendor` de la imagen.
+> En ese caso, ejecuta primero:
+>
+> ```bash
+> composer install
+> npm install
+> ```
+>
+> y luego vuelve a iniciar Docker.
+
 ### Instalación Local (Sin Docker)
 
 1. Instala las dependencias de PHP:
@@ -112,6 +122,23 @@ El proyecto incluye un `docker-compose.yml` que define dos servicios:
   - **3320**: Mapeado al puerto interno 3306 de MySQL.
 
 Los volúmenes están configurados para persistir datos de la base de datos y montar el código fuente para desarrollo en vivo.
+
+### Conexión a la Base de Datos con Navicat
+
+Para gestionar la base de datos visualmente, puedes usar Navicat. Una vez que los contenedores estén ejecutándose (`docker compose up`), configura la conexión en Navicat con los siguientes parámetros:
+
+- **Tipo de conexión**: MySQL
+- **Host**: 127.0.0.1
+- **Puerto**: 3320
+- **Nombre de usuario**: laravel
+- **Contraseña**: root
+- **Base de datos**: laravel
+
+> Nota: para conectarte con Navicat, utiliza siempre conexión **TCP/IP** y host `127.0.0.1`.
+> El puerto debe ser `3320` y la base de datos `laravel`.
+> Algunos clientes usan socket cuando se ingresa `localhost`, así que es recomendable usar `127.0.0.1` para acceder al MySQL del contenedor.
+
+Esto te permitirá explorar tablas, ejecutar consultas y gestionar datos directamente desde Navicat.
 
 ## Iniciando el Proyecto
 
@@ -161,17 +188,9 @@ Si deseas contribuir:
 1. Haz un fork del repositorio.
 2. Crea una rama para tu feature: `git checkout -b feature/nueva-funcionalidad`.
 3. Realiza tus cambios y haz commit: `git commit -m 'Agrega nueva funcionalidad'`.
-4. Push a la rama: `git push origin feature/nueva-funcionalidad`.
+4. Haz push a la rama: `git push origin feature/nueva-funcionalidad`.
 5. Abre un Pull Request.
 
 ## Licencia
 
-Este proyecto está bajo la Licencia MIT.
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Este proyecto está bajo la licencia MIT.
